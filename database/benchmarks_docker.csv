@@ -1,12 +1,25 @@
 ambiente,categoria,ferramenta,metrica,valor,unidade,custo_real_eur,custo_mensal_continuo_eur,notas
+Host (TP1),CPU,sysbench,Eventos por segundo,1558.34,ev/s,0.00,0.00,Maquina fisica base TP1 (single-thread)
+VM Tipo 1 (TP1),CPU,sysbench,Eventos por segundo,1550.33,ev/s,0.00,0.00,Hypervisor Tipo 1 (single-thread)
+VM Tipo 2 (TP1),CPU,sysbench,Eventos por segundo,1534.35,ev/s,0.00,0.00,Hypervisor Tipo 2 (single-thread)
 Docker Local,CPU,sysbench,Eventos por segundo,1633.79,ev/s,0.00,3.50,Portatil local CPU fisica
 Azure ACI,CPU,sysbench,Eventos por segundo,956.07,ev/s,0.02,37.10,1 vCPU 1.5GB RAM France Central
+Host (TP1),RAM,sysbench,Taxa de transferencia leitura,36173.58,MiB/s,0.00,0.00,Memoria fisica base TP1
+VM Tipo 1 (TP1),RAM,sysbench,Taxa de transferencia leitura,35670.89,MiB/s,0.00,0.00,Hypervisor Tipo 1
+VM Tipo 2 (TP1),RAM,sysbench,Taxa de transferencia leitura,35401.24,MiB/s,0.00,0.00,Hypervisor Tipo 2
 Docker Local,RAM,sysbench,Taxa de transferencia,32150.40,MiB/s,0.00,3.50,Bloco 1 MB (10G total)
 Azure ACI,RAM,sysbench,Taxa de transferencia,17646.38,MiB/s,0.02,37.10,Bloco 1 MB (10G total)
+Host (TP1),Disco,fio,Largura de banda leitura,41.10,MiB/s,0.00,0.00,Disco virtualizado TP1 (41 ops/s)
+VM Tipo 1 (TP1),Disco,fio,Largura de banda leitura,40.64,MiB/s,0.00,0.00,Disco virtualizado Hypervisor Tipo 1
+VM Tipo 2 (TP1),Disco,fio,Largura de banda leitura,38.30,MiB/s,0.00,0.00,Disco virtualizado Hypervisor Tipo 2
 Docker Local,Disco,fio,Largura de banda leitura,1130.00,MiB/s,0.00,3.50,SSD NVMe fisico direto
 Azure ACI,Disco,fio,Largura de banda leitura,490.00,MiB/s,0.02,37.10,489 IOPS armazenamento distribuido
+VM Tipo 1 (TP1),Rede Latencia,ping,Tempo de ligacao interno,0.015,ms,0.00,0.00,Rede interna Host -> Guest T1
+VM Tipo 2 (TP1),Rede Latencia,ping,Tempo de ligacao interno,0.246,ms,0.00,0.00,Rede interna Host -> Guest T2
 Docker Local,Rede Latencia,curl,Tempo de ligacao TCP,277.48,ms,0.00,3.50,Ligacao Wi-Fi domestica
 Azure ACI,Rede Latencia,curl,Tempo de ligacao TCP,61.40,ms,0.02,37.10,Rede datacenter Azure
+VM Tipo 1 (TP1),Rede Banda,iperf3,Debito TCP interno,8134.00,Mbits/s,0.00,0.00,8.134 Gbits/s Host -> Guest T1
+VM Tipo 2 (TP1),Rede Banda,iperf3,Debito TCP interno,2886.00,Mbits/s,0.00,0.00,2.886 Gbits/s Host -> Guest T2
 Docker Local,Rede Banda Envio,iperf3,Debito TCP envio,35.60,Mbits/s,0.00,3.50,Wi-Fi domestico
 Azure ACI,Rede Banda Envio,iperf3,Debito TCP envio,1700.00,Mbits/s,0.02,37.10,1.70 Gbits/s datacenter
 Docker Local,Rede Banda Rececao,iperf3,Debito TCP rececao,29.00,Mbits/s,0.00,3.50,Wi-Fi domestico
