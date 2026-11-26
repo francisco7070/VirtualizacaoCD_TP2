@@ -1,11 +1,12 @@
 services:
-
   frontend:
     build: ./frontend
     ports:
       - "8080:80"
     depends_on:
       - backend
+    networks:
+      - vcd_network
 
   backend:
     build: ./backend
@@ -19,6 +20,8 @@ services:
       DB_PASSWORD: exemplo
     depends_on:
       - database
+    networks:
+      - vcd_network
 
   database:
     image: postgres:17
@@ -28,6 +31,13 @@ services:
       POSTGRES_PASSWORD: exemplo
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./database:/docker-entrypoint-initdb.d
+    networks:
+      - vcd_network
 
 volumes:
   postgres_data:
+
+networks:
+  vcd_network:
+    driver: bridge
