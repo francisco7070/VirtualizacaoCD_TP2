@@ -1,3 +1,4 @@
+
 services:
   frontend:
     build: ./frontend
@@ -13,25 +14,32 @@ services:
     ports:
       - "3000:3000"
     environment:
-      DB_HOST: database
+      DB_HOST: db
       DB_PORT: 5432
-      DB_NAME: minha_base
+      DB_NAME: benchmarks
       DB_USER: postgres
-      DB_PASSWORD: exemplo
+      DB_PASSWORD: benchmark123
     depends_on:
-      - database
+      - db
     networks:
       - vcd_network
 
-  database:
+  db:
     image: postgres:17
+    container_name: benchmark-db
     environment:
-      POSTGRES_DB: minha_base
+      POSTGRES_DB: benchmarks
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: exemplo
+      POSTGRES_PASSWORD: benchmark123
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./database:/docker-entrypoint-initdb.d
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+      - ./database/benchmarks_data.sql:/docker-entrypoint-initdb.d/02-benchmarks-data.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d benchmarks"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
     networks:
       - vcd_network
 

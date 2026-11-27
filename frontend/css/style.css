@@ -79,3 +79,51 @@ body {
     flex: 1;
     padding: 30px;
 }
+
+/* Para mostrar os resultadosv */
+
+#content {
+    flex: 1;
+    padding: 30px;
+    overflow-x: auto;
+}
+
+#content h1 {
+    margin-bottom: 20px;
+}
+
+#content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+
+#content th,
+#content td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+#content th {
+    background-color: #263445;
+    color: white;
+}
+
+#content tr:hover {
+    background-color: #f2f2f2;
+}
+
+.sidebar-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.sidebar-btn.active {
+    background-color: #263445;
+    color: white;
+}
