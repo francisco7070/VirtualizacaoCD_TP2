@@ -1,7 +1,7 @@
 
 services:
   frontend:
-    build: ./frontend
+    image: francisco7070/vcd-app-frontend:1.0
     ports:
       - "8080:80"
     depends_on:
@@ -10,7 +10,7 @@ services:
       - vcd_network
 
   backend:
-    build: ./backend
+    image: francisco7070/vcd-app-backend:1.0
     ports:
       - "3000:3000"
     environment:

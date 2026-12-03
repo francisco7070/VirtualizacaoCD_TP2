@@ -42,8 +42,15 @@ app.get('/api/health', async (req, res) => {
     }
 });
 
-//Obter benchmarks por categoria
+// Mensagem para o backend
+app.get('/', (req, res) => {
+    res.json({
+        status: 'OK',
+        message: 'O Backend esta a correr'
+    });
+});
 
+//Obter benchmarks por categoria
 app.get('/api/benchmarks/:category', async (req, res) => {
 
     const category = req.params.category;
