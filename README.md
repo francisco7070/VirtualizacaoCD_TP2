@@ -37,4 +37,8 @@ docker pull francisco7070/vcd-app-frontend:1.1
 docker pull francisco7070/vcd-app-backend:1.1
 docker pull francisco7070/vcd-benchmarks:1.1
 
+Fazer isto para utilizar as imagens do DockerHub:
 docker compose pull
+docker compose up -d
+
+(docker compose up -d --build: constroi as imagens localmente, o anterior é melhor)
