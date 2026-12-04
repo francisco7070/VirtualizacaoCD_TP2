@@ -1,44 +1,96 @@
-Situação atual:
-Existe mais uma imagem "benchmarks". São instalados sysbench, fio para CPU, RAM e I/O.
 
-Localmente foi feito: \
+## Benchmarks
 
-CPU
-docker compose run --rm benchmarks bash /benchmarks/scripts/cpu.sh \
+Existe uma imagem adicional, `benchmarks`, que inclui as ferramentas `sysbench` e `fio`, utilizadas para realizar testes de desempenho de CPU, RAM e I/O (disco).
 
-RAM
-docker compose run --rm benchmarks bash /benchmarks/scripts/memory-read.sh \
-docker compose run --rm benchmarks bash /benchmarks/scripts/memory-write.sh \
+### Execução local
 
-I/O
-docker compose run --rm benchmarks bash /benchmarks/scripts/disk-read.sh \
-docker compose run --rm benchmarks bash /benchmarks/scripts/disk-write.sh \
+Foram realizados localmente os seguintes testes:
 
-Estes resultados estão guardados em benchmarks/results/local.
+**CPU**
+```bash
+docker compose run --rm benchmarks bash /benchmarks/scripts/cpu.sh
+```
 
-## Para a Cloud
+**RAM**
 
-Em docker-compose.yml em:
-  benchmarks:
-    ...
-    volumes:
-      - ./benchmarks/results/local:/results
-    ...
+- Leitura:
+```bash
+docker compose run --rm benchmarks bash /benchmarks/scripts/memory-read.sh
+```
+
+- Escrita:
+```bash
+docker compose run --rm benchmarks bash /benchmarks/scripts/memory-write.sh
+```
+
+**I/O (disco)**
+
+- Leitura:
+```bash
+docker compose run --rm benchmarks bash /benchmarks/scripts/disk-read.sh
+```
+
+- Escrita:
+```bash
+docker compose run --rm benchmarks bash /benchmarks/scripts/disk-write.sh
+```
+
+Os resultados destes testes estão guardados em `benchmarks/results/local`.
+
+### Execução na Cloud
+
+Para guardar os resultados dos testes realizados na Cloud, é necessário alterar o volume da imagem `benchmarks` no ficheiro `docker-compose.yml`.
+
+Atualmente:
+
+```yaml
+benchmarks:
+  ...
+  volumes:
+    - ./benchmarks/results/local:/results
+  ...
+```
 
 Substituir por:
+
+```yaml
+benchmarks:
+  ...
+  volumes:
     - ./benchmarks/results/cloud:/results
+  ...
+```
+
+Desta forma, os resultados dos testes realizados na Cloud serão guardados em `benchmarks/results/cloud`, separados dos resultados obtidos localmente.
 
 ## Outras dicas
 
-As imagens são do utilizador francisco7070. É suposto todos conseguirem usar essas.
+### Imagens Docker
 
-Pode ou não ser preciso fazer:
-docker pull francisco7070/vcd-app-frontend:1.1 
+As imagens Docker utilizadas são disponibilizadas pelo utilizador **francisco7070** no Docker Hub. Todos os utilizadores deverão conseguir utilizá-las.
+
+Caso seja necessário, pode fazer-se o download individual das imagens com os seguintes comandos:
+
+```bash
+docker pull francisco7070/vcd-app-frontend:1.1
 docker pull francisco7070/vcd-app-backend:1.1
 docker pull francisco7070/vcd-benchmarks:1.1
+```
 
-Fazer isto para utilizar as imagens do DockerHub: \
-docker compose pull \
-docker compose up -d \
+### Obter e executar as imagens do Docker Hub
 
-(docker compose up -d --build: constroi as imagens localmente, o anterior é melhor)
+Para descarregar as imagens definidas no `docker-compose.yml` e iniciar os serviços, executar:
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+**Nota:** É preferível utilizar estes comandos em vez de:
+
+```bash
+docker compose up -d --build
+```
+
+A opção `--build` força a construção das imagens localmente, enquanto `docker compose pull` obtém as imagens disponibilizadas no Docker Hub.
