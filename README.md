@@ -1,3 +1,4 @@
+# Nota: a aplicação não é para mudar, é apenas de exemplo.
 
 ## Benchmarks
 
