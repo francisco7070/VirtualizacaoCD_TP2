@@ -73,7 +73,7 @@ As imagens Docker utilizadas são disponibilizadas pelo utilizador **francisco70
 Caso seja necessário, pode fazer-se o download individual das imagens com os seguintes comandos:
 
 ```bash
-docker pull francisco7070/vcd-app-frontend:1.1
+docker pull francisco7070/vcd-app-frontend:1.2
 docker pull francisco7070/vcd-app-backend:1.1
 docker pull francisco7070/vcd-benchmarks:1.1
 ```
