@@ -153,4 +153,3 @@ Latency (ms):
 Threads fairness:
     events (avg/stddev):           89892.0000/0.00
     execution time (avg/stddev):   59.9607/0.00
-

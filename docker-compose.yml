@@ -2,9 +2,6 @@
 services:
   frontend:
     image: francisco7070/vcd-app-frontend:1.2
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
     ports:
       - "8080:80"
     depends_on:
@@ -14,9 +11,6 @@ services:
 
   backend:
     image: francisco7070/vcd-app-backend:1.1
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
     ports:
       - "3000:3000"
     environment:
@@ -26,7 +20,8 @@ services:
       DB_USER: postgres
       DB_PASSWORD: benchmark123
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     networks:
       - vcd_network
 
@@ -39,8 +34,8 @@ services:
       POSTGRES_PASSWORD: benchmark123
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql
-      - ./database/benchmarks_data.sql:/docker-entrypoint-initdb.d/02-benchmarks-data.sql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./database/data.sql:/docker-entrypoint-initdb.d/02-data.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d benchmarks"]
       interval: 5s
@@ -51,15 +46,14 @@ services:
       
   benchmarks:
     image: francisco7070/vcd-benchmarks:1.1
-    build:
-      context: ./benchmarks
-      dockerfile: Dockerfile
     container_name: benchmark-tools
     volumes:
       - ./benchmarks/results/local:/results
       - ./benchmarks/fio-data:/fio-data
     networks:
       - vcd_network
+    cpus: 2.0
+    mem_limit: 4g
 
 
 volumes:
