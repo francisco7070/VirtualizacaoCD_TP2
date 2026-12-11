@@ -13,7 +13,7 @@ do
     sysbench cpu \
       --cpu-max-prime=20000 \
       --threads=1 \
-      --time=30 \
+      --time=60 \
       run >> "$OUTPUT" 2>&1
 done
 

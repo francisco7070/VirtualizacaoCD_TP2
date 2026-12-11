@@ -57,7 +57,7 @@ do
       --direct=1 \
       --iodepth=16 \
       --numjobs=1 \
-      --runtime=30 \
+      --runtime=60 \
       --time_based \
       --group_reporting \
       >> "$OUTPUT" 2>&1
