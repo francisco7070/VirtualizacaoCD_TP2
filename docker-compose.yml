@@ -45,7 +45,7 @@ services:
       - vcd_network
       
   benchmarks:
-    image: francisco7070/vcd-benchmarks:1.1
+    image: francisco7070/vcd-benchmarks:1.2
     container_name: benchmark-tools
     volumes:
       - ./benchmarks/results/local:/results
