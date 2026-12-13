@@ -1,4 +1,4 @@
-# Nota: a aplicação não é para mudar, é apenas de exemplo.
+# Desenvolvimento de Aplicação Web com containers Docker para o segundo trabalho prático de Virtualização e Centros de Dados.
 
 ## Benchmarks
 
@@ -11,6 +11,7 @@ Foram realizados localmente os seguintes testes:
 **CPU**
 ```bash
 docker compose run --rm benchmarks bash /benchmarks/scripts/cpu.sh
+docker compose run --rm benchmarks bash /benchmarks/scripts/cpu_2threads.sh
 ```
 
 **RAM**
